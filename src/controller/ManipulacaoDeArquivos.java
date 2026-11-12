@@ -16,20 +16,17 @@ public class ManipulacaoDeArquivos {
     // ================================
     // VARIÁVEIS E CONSTANTES
     // ================================
-
     private static final int QUANTIDADE_COLUNAS = 13;
 
     // ================================
     // IMPORTAÇÃO DO ARQUIVO CSV
     // ================================
-
     public String[][] importarCSV(Path caminho)
             throws IOException {
 
         // ================================
         // VARIÁVEIS E CONSTANTES
         // ================================
-
         BufferedReader leitor;
         String linhaDados;
         String[] dados;
@@ -42,17 +39,15 @@ public class ManipulacaoDeArquivos {
         // ================================
         // INICIALIZAÇÕES
         // ================================
-
         quantidadeRegistros = 0;
 
         // ================================
         // PROCESSAMENTO
         // ================================
-
         // PRIMEIRA LEITURA: contar os registros
         try (BufferedReader leitorContagem =
                 Files.newBufferedReader(
-                    caminho, StandardCharsets.UTF_8)) {
+                        caminho, StandardCharsets.UTF_8)) {
 
             // Descartar o cabeçalho
             leitorContagem.readLine();
@@ -73,7 +68,7 @@ public class ManipulacaoDeArquivos {
         // SEGUNDA LEITURA: preencher a matriz
         try (BufferedReader leitorDados =
                 Files.newBufferedReader(
-                    caminho, StandardCharsets.UTF_8)) {
+                        caminho, StandardCharsets.UTF_8)) {
 
             // Descartar o cabeçalho
             leitorDados.readLine();
@@ -96,17 +91,17 @@ public class ManipulacaoDeArquivos {
                 // Validar a quantidade de campos
                 if (dados.length != QUANTIDADE_COLUNAS) {
                     throw new IOException(
-                        "A linha " + numeroLinha
-                        + " possui " + dados.length
-                        + " campos. Eram esperados "
-                        + QUANTIDADE_COLUNAS + "."
+                            "A linha " + numeroLinha
+                            + " possui " + dados.length
+                            + " campos. Eram esperados "
+                            + QUANTIDADE_COLUNAS + "."
                     );
                 }
 
                 // Preencher a linha da matriz
                 for (coluna = 0;
-                     coluna < QUANTIDADE_COLUNAS;
-                     coluna++) {
+                        coluna < QUANTIDADE_COLUNAS;
+                        coluna++) {
 
                     matriz[linha][coluna] = dados[coluna].trim();
                 }
@@ -121,5 +116,5 @@ public class ManipulacaoDeArquivos {
 
         return matriz;
     }
+    
 }
-
