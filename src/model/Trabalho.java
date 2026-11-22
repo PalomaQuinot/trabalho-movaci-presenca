@@ -112,6 +112,13 @@ public class Trabalho {
     public void setOrientador(Orientador orientador) {
         this.orientador = orientador;
     }
+
+    @Override
+    public String toString() {
+        return "Trabalho{" + "codigo=" + codigo + ", categoria=" + categoria + ", eixoTematico=" + eixoTematico + ", localExposicao=" + localExposicao + ", titulo=" + titulo + ", instituicao=" + instituicao + ", estudante1=" + estudante1 + ", estudante2=" + estudante2 + ", estudante3=" + estudante3 + ", orientador=" + orientador + '}';
+    }
+    
+    
     
     
 }

@@ -5,12 +5,17 @@ Ação: Classe responsável pelo controle de arquivo CSV.
  */
 package controller;
 
+import java.awt.List;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
+import java.util.ArrayList;
+import model.Estudante;
+import model.Orientador;
+import model.Pessoa;
+import model.Trabalho;
 public class ManipulacaoDeArquivos {
 
     // ================================
@@ -98,11 +103,11 @@ public class ManipulacaoDeArquivos {
                     );
                 }
 
-                // Preencher a linha da matriz
+                // Preenche a linha da matriz 
                 for (coluna = 0;
                         coluna < QUANTIDADE_COLUNAS;
                         coluna++) {
-
+                    
                     matriz[linha][coluna] = dados[coluna].trim();
                 }
 
@@ -116,5 +121,6 @@ public class ManipulacaoDeArquivos {
 
         return matriz;
     }
+    }
     
-}
+
