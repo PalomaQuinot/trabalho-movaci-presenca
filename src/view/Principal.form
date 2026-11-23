@@ -142,7 +142,7 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" attributes="0">
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="jTextField2" alignment="0" min="-2" pref="386" max="-2" attributes="0"/>
+                                          <Component id="jTextFieldTitulo" alignment="0" min="-2" pref="386" max="-2" attributes="0"/>
                                           <Component id="jLabel4" alignment="0" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="32767" attributes="0"/>
@@ -188,7 +188,7 @@
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jTextField2" alignment="3" min="-2" pref="26" max="-2" attributes="0"/>
+                          <Component id="jTextFieldTitulo" alignment="3" min="-2" pref="26" max="-2" attributes="0"/>
                           <Component id="jTextFieldInstituicao" alignment="3" min="-2" pref="26" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -267,24 +267,18 @@
             </Component>
             <Component class="javax.swing.JTextField" name="jTextFieldInstituicao">
             </Component>
-            <Component class="javax.swing.JTextField" name="jTextField2">
+            <Component class="javax.swing.JTextField" name="jTextFieldTitulo">
             </Component>
             <Component class="javax.swing.JComboBox" name="jComboBoxEixo">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                  <StringArray count="12">
+                  <StringArray count="6">
                     <StringItem index="0" value="Todos"/>
                     <StringItem index="1" value="Ci&#xea;ncias da Natureza e suas tecnologias"/>
                     <StringItem index="2" value="Ci&#xea;ncias Humanas e suas tecnologias"/>
                     <StringItem index="3" value="Linguagens, C&#xf3;digos e suas tecnologias"/>
                     <StringItem index="4" value="Matem&#xe1;tica e suas tecnologias"/>
-                    <StringItem index="5" value="Ci&#xea;ncias Agr&#xe1;rias, Exatas e da Terra"/>
-                    <StringItem index="6" value="Ci&#xea;ncias Ambientais, Biol&#xf3;gicas e da Sa&#xfa;de"/>
-                    <StringItem index="7" value="Ci&#xea;ncias Humanas e Sociais Aplicadas"/>
-                    <StringItem index="8" value="L&#xed;nguas e Artes"/>
-                    <StringItem index="9" value="Extens&#xe3;o"/>
-                    <StringItem index="10" value="Ci&#xea;ncias da Computa&#xe7;&#xe3;o"/>
-                    <StringItem index="11" value="Engenharias"/>
+                    <StringItem index="5" value=" "/>
                   </StringArray>
                 </Property>
                 <Property name="minimumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
@@ -301,13 +295,10 @@
             <Component class="javax.swing.JComboBox" name="jComboBoxCategoria">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                  <StringArray count="6">
+                  <StringArray count="3">
                     <StringItem index="0" value="Todas"/>
                     <StringItem index="1" value="Fundamental 1"/>
                     <StringItem index="2" value="Fundamental 2"/>
-                    <StringItem index="3" value="Ensino M&#xe9;dio"/>
-                    <StringItem index="4" value="Ensino T&#xe9;cnico"/>
-                    <StringItem index="5" value="Ensino Superior"/>
                   </StringArray>
                 </Property>
               </Properties>
@@ -339,6 +330,9 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="Filtrar"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonFiltrarActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -485,6 +479,48 @@
                         <Column editable="false" title="Institui&#xe7;&#xe3;o" type="java.lang.Object"/>
                         <Column editable="false" title="Orientador(a)" type="java.lang.Object"/>
                       </Table>
+                    </Property>
+                    <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
+                      <TableColumnModel selectionModel="0">
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                      </TableColumnModel>
+                    </Property>
+                    <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
+                      <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
                     </Property>
                   </Properties>
                 </Component>

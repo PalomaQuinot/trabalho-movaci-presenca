@@ -1,7 +1,9 @@
 /*
-CABEÇALHO DE IDENTIFICAÇÃO
- */
+Nomes: Paloma Quinot e Nicolas Pietro Peixoto
+Turma: INF3AM
+Data: 01/12/2026
 
+ */
 package view;
 
 import controller.ManipulacaoDeArquivos;
@@ -12,20 +14,23 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import controller.Avisos;
 import java.util.ArrayList;
+import model.Orientador;
+import model.Trabalho;
 
 /**
  *
  * @author User
  */
 public class Principal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Principal.class.getName());
+    private ArrayList<Trabalho> listaTrabalhos = new ArrayList<>();
+    //ArrayList<Trabalho> listaTrabalhosFiltrar = new ArrayList<>();
 
     // ================================
     // VARIÁVEIS E CONSTANTES
     // ================================
 
-    private ArrayList listaTrabalhos;
     private DefaultTableModel modeloDaTabela;
 
     public Principal() {
@@ -33,14 +38,13 @@ public class Principal extends javax.swing.JFrame {
         modeloDaTabela = (DefaultTableModel) jTableTrabalhos.getModel();
         jTableTrabalhos.setRowHeight(20);
         //ajustarLarguraColunas(); 
-        
-         //Redimensionamento automático da tela
+
+        //Redimensionamento automático da tela
         /*setExtendedState(
             javax.swing.JFrame.MAXIMIZED_BOTH
         );*/
-       
         //this.setExtendedState(Principal.NORMAL);
-    //this.pack();
+        //this.pack();
     }
 
     /**
@@ -63,7 +67,7 @@ public class Principal extends javax.swing.JFrame {
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         jTextFieldInstituicao = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
+        jTextFieldTitulo = new javax.swing.JTextField();
         jComboBoxEixo = new javax.swing.JComboBox<>();
         jComboBoxCategoria = new javax.swing.JComboBox<>();
         jComboBoxLocal = new javax.swing.JComboBox<>();
@@ -123,16 +127,17 @@ public class Principal extends javax.swing.JFrame {
         jLabel10.setForeground(new java.awt.Color(255, 255, 255));
         jLabel10.setText("Eixo temático");
 
-        jComboBoxEixo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "Ciências da Natureza e suas tecnologias", "Ciências Humanas e suas tecnologias", "Linguagens, Códigos e suas tecnologias", "Matemática e suas tecnologias", "Ciências Agrárias, Exatas e da Terra", "Ciências Ambientais, Biológicas e da Saúde", "Ciências Humanas e Sociais Aplicadas", "Línguas e Artes", "Extensão", "Ciências da Computação", "Engenharias" }));
+        jComboBoxEixo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "Ciências da Natureza e suas tecnologias", "Ciências Humanas e suas tecnologias", "Linguagens, Códigos e suas tecnologias", "Matemática e suas tecnologias", " " }));
         jComboBoxEixo.setMinimumSize(new java.awt.Dimension(78, 26));
         jComboBoxEixo.setPreferredSize(new java.awt.Dimension(78, 26));
 
-        jComboBoxCategoria.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todas", "Fundamental 1", "Fundamental 2", "Ensino Médio", "Ensino Técnico", "Ensino Superior" }));
+        jComboBoxCategoria.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todas", "Fundamental 1", "Fundamental 2" }));
 
         jComboBoxLocal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "Bloco Oficinas 1", "Bloco Oficinas 2", "Tenda 1", "Tenda 2", "Bloco Convivência" }));
 
         jButtonFiltrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/lupa (1).png"))); // NOI18N
         jButtonFiltrar.setText("Filtrar");
+        jButtonFiltrar.addActionListener(this::jButtonFiltrarActionPerformed);
 
         javax.swing.GroupLayout jPanelTituloLayout = new javax.swing.GroupLayout(jPanelTitulo);
         jPanelTitulo.setLayout(jPanelTituloLayout);
@@ -149,7 +154,7 @@ public class Principal extends javax.swing.JFrame {
                         .addGroup(jPanelTituloLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanelTituloLayout.createSequentialGroup()
                                 .addGroup(jPanelTituloLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 386, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jTextFieldTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 386, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel4))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGroup(jPanelTituloLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -182,7 +187,7 @@ public class Principal extends javax.swing.JFrame {
                     .addComponent(jLabel8))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanelTituloLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextFieldTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextFieldInstituicao, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanelTituloLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -347,71 +352,72 @@ public class Principal extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    
-
     private void ajustarLarguraColunas() {
 
-       
         // ================================
         // VARIÁVEIS E CONSTANTES
         // ================================
-
         int[] larguras;
         int coluna;
 
         // ================================
         // INICIALIZAÇÕES
         // ================================
-
         larguras = new int[]{
-            60,   // Código
-            100,  // Categoria
-            270,  // Eixo temático
-            150,  // Local de exposição
-            300,  // Título
-            230,  // Instituição
-            200   // Professor(a) orientador(a)
+            60, // Código
+            100, // Categoria
+            270, // Eixo temático
+            150, // Local de exposição
+            300, // Título
+            230, // Instituição
+            200 // Professor(a) orientador(a)
         };
 
         // ================================
         // PROCESSAMENTO
         // ================================
-
         for (coluna = 0;
-             coluna < larguras.length;
-             coluna++) {
+                coluna < larguras.length;
+                coluna++) {
 
             jTableTrabalhos.getColumnModel()
                     .getColumn(coluna)
                     .setPreferredWidth(larguras[coluna]);
         }
-        
 
     }
-    
-    
+
+
     private void jMenuImportarDadosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenuImportarDadosMouseClicked
 
+        // ================================
+        // VARIÁVEIS E CONSTANTES
+        // ================================
+        JFileChooser seletor;
+        int opcao;
+        Path caminho;
+        ManipulacaoDeArquivos manipulador;
+        int linha;
 
         // ================================
-         // VARIÁVEIS E CONSTANTES
-         // ================================
+        // INICIALIZAÇÕES
+        // ================================
+        seletor = new JFileChooser();
 
-         JFileChooser seletor;
-         int opcao;
-         Path caminho;
-         ManipulacaoDeArquivos manipulador;
-         int linha;
+        // ================================
+        // ENTRADA DE DADOS
+        // ================================
+        opcao = seletor.showOpenDialog(this);
 
-         // ================================
-         // INICIALIZAÇÕES
-         // ================================
+        if (opcao != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
 
-         seletor = new JFileChooser();
+        caminho = seletor.getSelectedFile().toPath();
 
-         // ================================
-         // ENTRADA DE DADOS
-         // ================================
+        // ================================
+        // PROCESSAMENTO
+        // ================================
 
          opcao = seletor.showOpenDialog(this);
 
@@ -437,7 +443,6 @@ public class Principal extends javax.swing.JFrame {
             // ================================
             // SAÍDA DE DADOS
             // ================================
-
             // Limpar os registros anteriores
             modeloDaTabela.setRowCount(0);
 
@@ -445,39 +450,40 @@ public class Principal extends javax.swing.JFrame {
             /* for (linha = 0;
                  linha < matrizTrabalhos.length;
                  linha++) {
+            for (linha = 0;
+                    linha < matrizTrabalhos.length;
+                    linha++) {
+
 
                 modeloDaTabela.addRow(new Object[]{
                     matrizTrabalhos[linha][0], // Código
 
                     // Categoria
                     obterCategoria(
-                        matrizTrabalhos[linha][1]
+                    matrizTrabalhos[linha][1]
                     ),
-
                     // Eixo temático
                     obterEixoTematico(
-                        matrizTrabalhos[linha][2]
+                    matrizTrabalhos[linha][2]
                     ),
-
                     // Local de exposição
                     obterLocalExposicao(
-                        matrizTrabalhos[linha][3]
+                    matrizTrabalhos[linha][3]
                     ),
-
                     matrizTrabalhos[linha][4], // Título
                     matrizTrabalhos[linha][5], // Instituição
-                    matrizTrabalhos[linha][6]  // Orientador(a)
+                    matrizTrabalhos[linha][6] // Orientador(a)
                 });
             }*/
-
-
+            
              JOptionPane.showMessageDialog(
                  this,
                  listaTrabalhos.size()
                      + " trabalhos importados com sucesso."
              );
 
-         } catch (IOException e) {
+        } catch (IOException e) {
+
 
              JOptionPane.showMessageDialog(
                  this,
@@ -492,20 +498,74 @@ public class Principal extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenuImportarDadosMouseClicked
 
     private void jButtonMarcarPresencaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMarcarPresencaActionPerformed
+        //System.out.println("sadasd");
         int linhaSelecionada = jTableTrabalhos.getSelectedRow();
+        String titulo = "a", instituicao = "a";
+        String nome = "a";
+        int intCategoria = 0, intLocal = 0, intEixo = 0;
+        String categoria = "", local = "", eixo = "";
+        Orientador orientador = new Orientador(nome);
         
-        if (linhaSelecionada>=0){
-        Presencas presenca = new Presencas ();
-        presenca.setVisible(true);
-    } else {
-           Avisos.selecionarLinha();
+        if (linhaSelecionada >= 0) {
+            int codigo = Integer.parseInt(jTableTrabalhos.getValueAt(linhaSelecionada, 0).toString());
+            //System.out.println("bbbbb");
+            System.out.println("codigo: "+codigo);
+
+            for (Trabalho trabalho : listaTrabalhos) {
+                System.out.println("codigo lista: "+trabalho.getCodigo());
+                if (Integer.valueOf(trabalho.getCodigo()).equals(codigo)) {
+                   // System.out.println("aaaa");
+                    titulo = trabalho.getTitulo();
+                    instituicao = trabalho.getInstituicao();
+                    orientador = trabalho.getOrientador();
+                    intCategoria = trabalho.getCategoria();
+                    intLocal = trabalho.getLocalExposicao();
+                    intEixo = trabalho.getEixoTematico();
+                    
+                    
+                    
+                }
+            }
+            Presencas presenca = new Presencas(titulo, instituicao, orientador, categoria, eixo, local);
+            presenca.setVisible(true);
+
+        } else {
+            Avisos.selecionarLinha();
         }
-        
-        
-        
+
+
     }//GEN-LAST:event_jButtonMarcarPresencaActionPerformed
 
-    
+    private void jButtonFiltrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFiltrarActionPerformed
+        String titulo, instituicao;
+        int categoria, eixo, local;
+
+        titulo = jTextFieldTitulo.getText();
+        instituicao = jTextFieldInstituicao.getText();
+        categoria = jComboBoxCategoria.getSelectedIndex();
+        eixo = jComboBoxEixo.getSelectedIndex();
+        local = jComboBoxLocal.getSelectedIndex();
+
+        ArrayList<Trabalho> listaTrabalhosFiltrar = new ArrayList<>(listaTrabalhos);
+
+        for (Trabalho trabalho : listaTrabalhos) {
+            if (!trabalho.getTitulo().equals(titulo)) {
+                listaTrabalhosFiltrar.remove(trabalho);
+            }
+            if (!trabalho.getInstituicao().equals(instituicao)) {
+                listaTrabalhosFiltrar.remove(trabalho);
+            }
+            if (trabalho.getCategoria() != categoria) {
+                listaTrabalhosFiltrar.remove(trabalho);
+            }
+            if (trabalho.getEixoTematico() != eixo) {
+                listaTrabalhosFiltrar.remove(trabalho);
+            }
+            if (trabalho.getLocalExposicao() != local) {
+                listaTrabalhosFiltrar.remove(trabalho);
+            }
+        }
+    }//GEN-LAST:event_jButtonFiltrarActionPerformed
 
     private String obterCategoria(String codigo) {
 
@@ -552,8 +612,7 @@ public class Principal extends javax.swing.JFrame {
                 return "Código inválido";
         }
     }
-    
-    
+
     /**
      * @param args the command line arguments
      */
@@ -606,7 +665,7 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JPanel jPanelTitulo;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTableTrabalhos;
-    private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextFieldInstituicao;
+    private javax.swing.JTextField jTextFieldTitulo;
     // End of variables declaration//GEN-END:variables
 }
