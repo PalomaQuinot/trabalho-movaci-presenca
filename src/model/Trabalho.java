@@ -17,8 +17,7 @@ public class Trabalho {
 
     public Trabalho(int codigo, int categoria, int eixoTematico,
             int localExposicao, String titulo, String instituicao,
-            Estudante estudante1, Estudante estudante2, Estudante estudante3,
-            Orientador orientador
+            Orientador orientador, Estudante estudante1, Estudante estudante2, Estudante estudante3
     ) {
         this.codigo = codigo;
         this.categoria = categoria;
@@ -26,12 +25,11 @@ public class Trabalho {
         this.localExposicao = localExposicao;
         this.titulo = titulo;
         this.instituicao = instituicao;
+        this.orientador = orientador;
         this.estudante1 = estudante1;
         this.estudante2 = estudante2;
         this.estudante3 = estudante3;
-        this.orientador = orientador;
     }
-    
 
     public int getCodigo() {
         return codigo;
@@ -117,8 +115,5 @@ public class Trabalho {
     public String toString() {
         return "Trabalho{" + "codigo=" + codigo + ", categoria=" + categoria + ", eixoTematico=" + eixoTematico + ", localExposicao=" + localExposicao + ", titulo=" + titulo + ", instituicao=" + instituicao + ", estudante1=" + estudante1 + ", estudante2=" + estudante2 + ", estudante3=" + estudante3 + ", orientador=" + orientador + '}';
     }
-    
-    
-    
-    
+
 }

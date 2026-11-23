@@ -9,18 +9,18 @@ package model;
  * @author paloma
  */
 public class Estudante extends Pessoa {
-    private int presenca;
+    private boolean presenca;
     
-    public Estudante (String nome, int presenca){
+    public Estudante (String nome, boolean presenca){
         super.nome = nome;
         this.presenca = presenca;
     }
 
-    public int getPresenca() {
+    public boolean getPresenca() {
         return presenca;
     }
 
-    public void setPresenca(int presenca) {
+    public void setPresenca(boolean presenca) {
         this.presenca = presenca;
     }
 

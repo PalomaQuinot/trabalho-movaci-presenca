@@ -11,6 +11,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import controller.Avisos;
+import java.util.ArrayList;
 
 /**
  *
@@ -24,7 +25,7 @@ public class Principal extends javax.swing.JFrame {
     // VARIÁVEIS E CONSTANTES
     // ================================
 
-    private String[][] matrizTrabalhos;
+    private ArrayList listaTrabalhos;
     private DefaultTableModel modeloDaTabela;
 
     public Principal() {
@@ -429,8 +430,9 @@ public class Principal extends javax.swing.JFrame {
              manipulador = new ManipulacaoDeArquivos();
 
              // Solicitar a importação ao controlador
-             matrizTrabalhos = manipulador.importarCSV(caminho);
-
+             listaTrabalhos = manipulador.importarCSV(caminho);
+             
+             
 
             // ================================
             // SAÍDA DE DADOS
@@ -440,7 +442,7 @@ public class Principal extends javax.swing.JFrame {
             modeloDaTabela.setRowCount(0);
 
             // Exibir os dados na tabela
-            for (linha = 0;
+            /* for (linha = 0;
                  linha < matrizTrabalhos.length;
                  linha++) {
 
@@ -466,12 +468,12 @@ public class Principal extends javax.swing.JFrame {
                     matrizTrabalhos[linha][5], // Instituição
                     matrizTrabalhos[linha][6]  // Orientador(a)
                 });
-            }
+            }*/
 
 
              JOptionPane.showMessageDialog(
                  this,
-                 matrizTrabalhos.length
+                 listaTrabalhos.size()
                      + " trabalhos importados com sucesso."
              );
 
@@ -484,6 +486,7 @@ public class Principal extends javax.swing.JFrame {
                  "Erro na importação",
                  JOptionPane.ERROR_MESSAGE
              );
+            
          }
          
     }//GEN-LAST:event_jMenuImportarDadosMouseClicked

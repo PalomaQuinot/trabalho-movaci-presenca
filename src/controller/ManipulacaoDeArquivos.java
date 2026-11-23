@@ -16,6 +16,7 @@ import model.Estudante;
 import model.Orientador;
 import model.Pessoa;
 import model.Trabalho;
+
 public class ManipulacaoDeArquivos {
 
     // ================================
@@ -26,7 +27,7 @@ public class ManipulacaoDeArquivos {
     // ================================
     // IMPORTAÇÃO DO ARQUIVO CSV
     // ================================
-    public String[][] importarCSV(Path caminho)
+    public ArrayList importarCSV(Path caminho)
             throws IOException {
 
         // ================================
@@ -50,8 +51,8 @@ public class ManipulacaoDeArquivos {
         // PROCESSAMENTO
         // ================================
         // PRIMEIRA LEITURA: contar os registros
-        try (BufferedReader leitorContagem =
-                Files.newBufferedReader(
+        try (BufferedReader leitorContagem
+                = Files.newBufferedReader(
                         caminho, StandardCharsets.UTF_8)) {
 
             // Descartar o cabeçalho
@@ -67,12 +68,11 @@ public class ManipulacaoDeArquivos {
         }
 
         // Criar a matriz com 13 colunas
-        matriz = new String[quantidadeRegistros]
-                           [QUANTIDADE_COLUNAS];
+        ArrayList<Trabalho> listaTrabalhos = new ArrayList<>();
 
         // SEGUNDA LEITURA: preencher a matriz
-        try (BufferedReader leitorDados =
-                Files.newBufferedReader(
+        try (BufferedReader leitorDados
+                = Files.newBufferedReader(
                         caminho, StandardCharsets.UTF_8)) {
 
             // Descartar o cabeçalho
@@ -104,23 +104,49 @@ public class ManipulacaoDeArquivos {
                 }
 
                 // Preenche a linha da matriz 
-                for (coluna = 0;
-                        coluna < QUANTIDADE_COLUNAS;
-                        coluna++) {
-                    
-                    matriz[linha][coluna] = dados[coluna].trim();
-                }
+                int codigo = Integer.parseInt(dados[0].trim());
+                int categoria = Integer.parseInt(dados[1].trim());
+                int eixoTematico = Integer.parseInt(dados[2].trim());
+                int localExposicao = Integer.parseInt(dados[3].trim());
+                String titulo = dados[4].trim();
+                String instituicao = dados[5].trim();
+                String orientador = dados[6].trim();
+                Orientador objetoOrientador = new Orientador(orientador);
+                String estudante1 = dados[7].trim();
+                boolean presenca1 = validaPresenca(dados[7].trim());
+                Estudante objetoEstudante1 = new Estudante(estudante1, presenca1);
+                String estudante2 = dados[9].trim();
+                boolean presenca2 = validaPresenca(dados[10].trim());
+                Estudante objetoEstudante2 = new Estudante(estudante2, presenca2);
+                String estudante3 = dados[11].trim();
+                boolean presenca3 = validaPresenca(dados[12].trim());
+                Estudante objetoEstudante3 = new Estudante(estudante3, presenca3);
+
+                Trabalho trabalho = new Trabalho(codigo, categoria, eixoTematico, localExposicao, titulo, instituicao,
+                        objetoOrientador, objetoEstudante1, objetoEstudante2, objetoEstudante3);
+
+                listaTrabalhos.add(trabalho);
 
                 linha++;
             }
         }
-
+        for (Trabalho t : listaTrabalhos) {
+            System.out.println(t.getCodigo());
+        }
         // ================================
         // SAÍDA DE DADOS
         // ================================
-
-        return matriz;
+        return listaTrabalhos;
     }
-    }
-    
 
+    public boolean validaPresenca(String presenca) {
+
+        if (presenca.equals("0")) {
+            return false;
+        }
+
+        return true;
+
+    }
+
+}
