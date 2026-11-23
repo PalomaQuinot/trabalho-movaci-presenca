@@ -3,12 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/dados/trabalhos_cientificos_ensino_fundamental_venancio_aires.csv</file>
-            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/controller/ManipulacaoDeArquivos.java</file>
-            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/model/Pessoa.java</file>
-            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/model/Orientador.java</file>
-            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/model/Trabalho.java</file>
             <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/view/Principal.java</file>
+            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/view/Presencas.java</file>
+            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/controller/Avisos.java</file>
+            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/controller/ManipulacaoDeArquivos.java</file>
             <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/controller/MapaTrabalhos.java</file>
         </group>
     </open-files>
