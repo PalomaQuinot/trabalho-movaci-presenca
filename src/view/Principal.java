@@ -26,6 +26,7 @@ public class Principal extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Principal.class.getName());
     private ArrayList<Trabalho> listaTrabalhos = new ArrayList<>();
+    private Path caminho;
     //ArrayList<Trabalho> listaTrabalhosFiltrar = new ArrayList<>();
 
     // ================================
@@ -81,6 +82,7 @@ public class Principal extends javax.swing.JFrame {
         jTableTrabalhos = new javax.swing.JTable();
         jLabel6 = new javax.swing.JLabel();
         jButtonMarcarPresenca = new javax.swing.JButton();
+        jButtonSalvarPresencas = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenuImportarDados = new javax.swing.JMenu();
         jMenuSobre = new javax.swing.JMenu();
@@ -290,6 +292,10 @@ public class Principal extends javax.swing.JFrame {
         jButtonMarcarPresenca.setText("  Marcar presenças");
         jButtonMarcarPresenca.addActionListener(this::jButtonMarcarPresencaActionPerformed);
 
+        jButtonSalvarPresencas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/salvar-arquivo (1).png"))); // NOI18N
+        jButtonSalvarPresencas.setText("  Salvar presenças");
+        jButtonSalvarPresencas.addActionListener(this::jButtonSalvarPresencasActionPerformed);
+
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
@@ -298,8 +304,12 @@ public class Principal extends javax.swing.JFrame {
                 .addContainerGap(19, Short.MAX_VALUE)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel6)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 811, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonMarcarPresenca))
+                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel5Layout.createSequentialGroup()
+                            .addComponent(jButtonMarcarPresenca)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(jButtonSalvarPresencas))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 811, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(20, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
@@ -310,7 +320,9 @@ public class Principal extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 255, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButtonMarcarPresenca, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonMarcarPresenca, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButtonSalvarPresencas, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
@@ -337,7 +349,7 @@ public class Principal extends javax.swing.JFrame {
                 .addGap(28, 28, 28))
         );
 
-        jMenuImportarDados.setText("Importar dados");
+        jMenuImportarDados.setText("Importar arquivo");
         jMenuImportarDados.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jMenuImportarDadosMouseClicked(evt);
@@ -408,7 +420,7 @@ public class Principal extends javax.swing.JFrame {
         // ================================
         JFileChooser seletor;
         int opcao;
-        Path caminho;
+        
         ManipulacaoDeArquivos manipulador;
         int linha;
 
@@ -511,9 +523,6 @@ public class Principal extends javax.swing.JFrame {
 
         int linhaSelecionada = jTableTrabalhos.getSelectedRow();
 
-        
-       
-
         if (linhaSelecionada >= 0) {
             int codigo = Integer.parseInt(jTableTrabalhos.getValueAt(linhaSelecionada, 0).toString());
 
@@ -584,6 +593,19 @@ public class Principal extends javax.swing.JFrame {
         }
 
     }//GEN-LAST:event_jButtonFiltrarActionPerformed
+
+    private void jButtonSalvarPresencasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarPresencasActionPerformed
+        if (jTableTrabalhos.getRowCount() > 0) {
+            String matriz[][] = controller.ManipulacaoDeArquivos.transformarMatriz(listaTrabalhos);
+            controller.Relatorio.gerarArquivo(matriz, this.caminho);
+
+            controller.Avisos.presencasSalvas();
+        }else{
+            Avisos.tabelaVazia();
+        }
+
+
+    }//GEN-LAST:event_jButtonSalvarPresencasActionPerformed
 
     private String obterCategoria(int codigo) {
 
@@ -659,6 +681,7 @@ public class Principal extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonFiltrar;
     private javax.swing.JButton jButtonMarcarPresenca;
+    private javax.swing.JButton jButtonSalvarPresencas;
     private javax.swing.JComboBox<String> jComboBoxCategoria;
     private javax.swing.JComboBox<String> jComboBoxEixo;
     private javax.swing.JComboBox<String> jComboBoxLocal;

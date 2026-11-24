@@ -41,7 +41,9 @@ public class ManipulacaoDeArquivos {
         int linha;
         int coluna;
         int numeroLinha;
-
+        String arquivo = caminho.getFileName().toString();
+        System.out.println("arquivo: "+arquivo);
+        System.out.println("caminho: "+caminho.toString());
         // ================================
         // INICIALIZAÇÕES
         // ================================
@@ -141,12 +143,38 @@ public class ManipulacaoDeArquivos {
         return listaTrabalhos;
     }
 
+    public static String[][] transformarMatriz(ArrayList<Trabalho> listaTrabalhos) {
+        // Inicializa a matriz com o tamanho da lista e as 13 colunas
+        String[][] matriz = new String[listaTrabalhos.size()][QUANTIDADE_COLUNAS];
+
+
+        for (int i = 0; i < listaTrabalhos.size(); i++) {
+            Trabalho t = listaTrabalhos.get(i);
+
+            matriz[i][0] = String.valueOf(t.getCodigo());
+            matriz[i][1] = String.valueOf(t.getCategoria());
+            matriz[i][2] = String.valueOf(t.getEixoTematico());
+            matriz[i][3] = String.valueOf(t.getLocalExposicao());
+            matriz[i][4] = t.getTitulo();
+            matriz[i][5] = t.getInstituicao();
+            matriz[i][6] = t.getOrientador();
+            matriz[i][7] = t.getEstudante1().getNome();
+            matriz[i][8] = t.getEstudante1().getPresenca() ? "1" : "0";
+            matriz[i][9] = t.getEstudante2().getNome();
+            matriz[i][10] = t.getEstudante2().getPresenca() ? "1" : "0";
+            matriz[i][11] = t.getEstudante3().getNome();
+            matriz[i][12] = t.getEstudante3().getPresenca() ? "1" : "0";
+        }
+
+        return matriz;
+    }
+
     public boolean validaPresenca(String presenca) {
 
         if (presenca.equals("0")) {
             return false;
         }
-        
+
         return true;
     }
 
