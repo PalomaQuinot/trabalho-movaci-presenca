@@ -113,7 +113,9 @@ public class ManipulacaoDeArquivos {
                 String orientador = dados[6].trim();
                 Orientador objetoOrientador = new Orientador(orientador);
                 String estudante1 = dados[7].trim();
-                boolean presenca1 = validaPresenca(dados[7].trim());
+                boolean presenca1 = validaPresenca(dados[8].trim());
+                System.out.println(dados[8].trim());
+                System.out.println(presenca1);
                 Estudante objetoEstudante1 = new Estudante(estudante1, presenca1);
                 String estudante2 = dados[9].trim();
                 boolean presenca2 = validaPresenca(dados[10].trim());
@@ -144,9 +146,8 @@ public class ManipulacaoDeArquivos {
         if (presenca.equals("0")) {
             return false;
         }
-
+        
         return true;
-
     }
 
 }

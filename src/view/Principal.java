@@ -14,6 +14,7 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import controller.Avisos;
 import java.util.ArrayList;
+import model.Estudante;
 import model.Orientador;
 import model.Trabalho;
 
@@ -258,15 +259,28 @@ public class Principal extends javax.swing.JFrame {
                 "Código", "Categoria", "Eixo Temático", "Local", "Título", "Instituição", "Orientador(a)"
             }
         ) {
+            Class[] types = new Class [] {
+                java.lang.Integer.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+            };
             boolean[] canEdit = new boolean [] {
                 false, false, false, false, false, false, false
             };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
             }
         });
         jScrollPane1.setViewportView(jTableTrabalhos);
+        if (jTableTrabalhos.getColumnModel().getColumnCount() > 0) {
+            jTableTrabalhos.getColumnModel().getColumn(0).setPreferredWidth(0);
+            jTableTrabalhos.getColumnModel().getColumn(1).setPreferredWidth(50);
+            jTableTrabalhos.getColumnModel().getColumn(3).setPreferredWidth(60);
+            jTableTrabalhos.getColumnModel().getColumn(6).setPreferredWidth(70);
+        }
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(255, 255, 255));
@@ -417,17 +431,6 @@ public class Principal extends javax.swing.JFrame {
         // ================================
         // PROCESSAMENTO
         // ================================
-        opcao = seletor.showOpenDialog(this);
-
-        if (opcao != JFileChooser.APPROVE_OPTION) {
-            return;
-        }
-
-        caminho = seletor.getSelectedFile().toPath();
-
-        // ================================
-        // PROCESSAMENTO
-        // ================================
         try {
 
             manipulador = new ManipulacaoDeArquivos();
@@ -505,34 +508,24 @@ public class Principal extends javax.swing.JFrame {
 
     private void jButtonMarcarPresencaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMarcarPresencaActionPerformed
         //System.out.println("sadasd");
-        int linhaSelecionada = jTableTrabalhos.getSelectedRow();
-        String titulo = "a", instituicao = "a";
-        String nome = "a";
-        int intCategoria = 0, intLocal = 0, intEixo = 0;
-        String categoria = "", local = "", eixo = "";
 
-        //Orientador orientador = new Orientador(nome);
+        int linhaSelecionada = jTableTrabalhos.getSelectedRow();
+
+        
+       
 
         if (linhaSelecionada >= 0) {
             int codigo = Integer.parseInt(jTableTrabalhos.getValueAt(linhaSelecionada, 0).toString());
+
             //System.out.println("bbbbb");
             System.out.println("codigo: " + codigo);
 
             for (Trabalho trabalho : listaTrabalhos) {
-                System.out.println("codigo lista: " + trabalho.getCodigo());
                 if (Integer.valueOf(trabalho.getCodigo()).equals(codigo)) {
-                    // System.out.println("aaaa");
-                    titulo = trabalho.getTitulo();
-                    instituicao = trabalho.getInstituicao();
-                   // orientador = trabalho.getOrientador();
-                    intCategoria = trabalho.getCategoria();
-                    intLocal = trabalho.getLocalExposicao();
-                    intEixo = trabalho.getEixoTematico();
-
+                    Presencas presenca = new Presencas(trabalho);
+                    presenca.setVisible(true);
                 }
             }
-           // Presencas presenca = new Presencas(titulo, instituicao, orientador, categoria, eixo, local);
-            //presenca.setVisible(true);
 
         } else {
             Avisos.selecionarLinha();
@@ -545,8 +538,8 @@ public class Principal extends javax.swing.JFrame {
         String titulo, instituicao;
         int categoria, eixo, local;
 
-        titulo = jTextFieldTitulo.getText();
-        instituicao = jTextFieldInstituicao.getText();
+        titulo = jTextFieldTitulo.getText().toUpperCase();
+        instituicao = jTextFieldInstituicao.getText().toUpperCase();
         categoria = jComboBoxCategoria.getSelectedIndex();
         eixo = jComboBoxEixo.getSelectedIndex();
         local = jComboBoxLocal.getSelectedIndex();
@@ -554,22 +547,42 @@ public class Principal extends javax.swing.JFrame {
         ArrayList<Trabalho> listaTrabalhosFiltrar = new ArrayList<>(listaTrabalhos);
 
         for (Trabalho trabalho : listaTrabalhos) {
-            if (!trabalho.getTitulo().equals(titulo)) {
+            if (!trabalho.getTitulo().toUpperCase().contains(titulo) && !titulo.isBlank()) {
                 listaTrabalhosFiltrar.remove(trabalho);
+                System.out.println("aaaaaaaaaa");
             }
-            if (!trabalho.getInstituicao().equals(instituicao)) {
+            if (!trabalho.getInstituicao().toUpperCase().contains(instituicao) && !instituicao.isBlank()) {
                 listaTrabalhosFiltrar.remove(trabalho);
+                System.out.println("b");
             }
-            if (trabalho.getCategoria() != categoria) {
+            if (trabalho.getCategoria() != categoria && categoria != 0) {
                 listaTrabalhosFiltrar.remove(trabalho);
+                System.out.println("c");
             }
-            if (trabalho.getEixoTematico() != eixo) {
+            if (trabalho.getEixoTematico() != eixo && eixo != 0) {
                 listaTrabalhosFiltrar.remove(trabalho);
+                System.out.println("d");
             }
-            if (trabalho.getLocalExposicao() != local) {
+            if (trabalho.getLocalExposicao() != local && local != 0) {
                 listaTrabalhosFiltrar.remove(trabalho);
+                System.out.println("e");
             }
         }
+        modeloDaTabela.setRowCount(0);
+
+        for (Trabalho trabalho : listaTrabalhosFiltrar) {
+            modeloDaTabela.addRow(new Object[]{
+                trabalho.getCodigo(),
+                obterCategoria(trabalho.getCategoria()),
+                obterEixoTematico(trabalho.getEixoTematico()),
+                obterLocalExposicao(trabalho.getLocalExposicao()),
+                trabalho.getTitulo(),
+                trabalho.getInstituicao(),
+                trabalho.getOrientador()
+            });
+
+        }
+
     }//GEN-LAST:event_jButtonFiltrarActionPerformed
 
     private String obterCategoria(int codigo) {

@@ -3,31 +3,59 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+
+import javax.swing.table.DefaultTableModel;
 import model.*;
+import controller.*;
+import view.Principal;
+
 /**
  *
  * @author paloma
  */
 public class Presencas extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Presencas.class.getName());
 
+    private DefaultTableModel modeloDaTabela;
+
+    Orientador orienta = new Orientador("");
+    Estudante estudante1 = new Estudante("", false);
+    Estudante estudante2 = new Estudante("", false);
+    Estudante estudante3 = new Estudante("", false);
+    Trabalho trabalho = new Trabalho(0, 0, 0, 0, "", "", orienta, estudante1, estudante2, estudante3);
+    
     /**
      * Creates new form Presencas
      */
-    public Presencas(String titulo, String instituicao, Orientador orientador, String categoria, String eixo, String local) {
+    
+    
+    public Presencas(Trabalho trabalho) {
         initComponents();
+        modeloDaTabela = (DefaultTableModel) jTablePresencas.getModel();
         jTablePresencas.setRowHeight(22);
-        
-        //String titulo, String instituicao, int categoria, int eixo, int local
-        
-        jTextFieldTitulo.setText(titulo);
-        jTextFieldInstituicao.setText(instituicao);
-        jTextFieldOrientador.setText(orientador.getNome());
-        jTextFieldCategoria.setText(categoria);
-        jTextFieldEixo.setText(eixo);
-        jTextFieldLocal.setText(local);
-        
+
+        this.trabalho = trabalho;
+        jTextFieldTitulo.setText(trabalho.getTitulo());
+        jTextFieldInstituicao.setText(trabalho.getInstituicao());
+        jTextFieldOrientador.setText(trabalho.getOrientador());
+        jTextFieldCategoria.setText(Conversor.obterCategoria(trabalho.getCategoria()));
+        jTextFieldEixo.setText(Conversor.obterEixoTematico(trabalho.getEixoTematico()));
+        jTextFieldLocal.setText(Conversor.obterLocalExposicao(trabalho.getLocalExposicao()));
+        modeloDaTabela.addRow(new Object[]{
+            trabalho.getEstudante1().getNome(),
+            trabalho.getEstudante1().getPresenca()
+        });
+        modeloDaTabela.addRow(new Object[]{
+            trabalho.getEstudante2().getNome(),
+            trabalho.getEstudante2().getPresenca()
+        });
+
+        modeloDaTabela.addRow(new Object[]{
+            trabalho.getEstudante3().getNome(),
+            trabalho.getEstudante3().getPresenca()
+        });
+
     }
 
     /**
@@ -88,7 +116,6 @@ public class Presencas extends javax.swing.JFrame {
         jLabela.setText("Dados do Trabalho");
 
         jTextFieldTitulo.setEditable(false);
-        jTextFieldTitulo.setText("hkhfkfhk");
         jTextFieldTitulo.setFocusable(false);
         jTextFieldTitulo.addActionListener(this::jTextFieldTituloActionPerformed);
 
@@ -111,7 +138,7 @@ public class Presencas extends javax.swing.JFrame {
         jLabel8.setText("Instituição (escola)");
 
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel9.setText("Orientador");
+        jLabel9.setText("Orientador(a)");
 
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("Categoria");
@@ -193,9 +220,7 @@ public class Presencas extends javax.swing.JFrame {
 
         jTablePresencas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null,  new Boolean(false)},
-                {null,  new Boolean(false)},
-                {null,  new Boolean(false)}
+
             },
             new String [] {
                 "Estudante", "Presença"
@@ -314,13 +339,20 @@ public class Presencas extends javax.swing.JFrame {
 
     private void jButtonSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarActionPerformed
         boolean presenca1, presenca2, presenca3;
+
+        presenca1 = (Boolean) jTablePresencas.getValueAt(0, 1);
+        presenca2 = (Boolean) jTablePresencas.getValueAt(1, 1);
+        presenca3 = (Boolean) jTablePresencas.getValueAt(2, 1);
+
+        this.trabalho.getEstudante1().setPresenca(presenca1);
+        this.trabalho.getEstudante2().setPresenca(presenca2);
+        this.trabalho.getEstudante3().setPresenca(presenca3);
         
-        presenca1 = (Boolean) jTablePresencas.getValueAt(1, 2);
-        presenca2 = (Boolean) jTablePresencas.getValueAt(2, 2);
-        presenca3 = (Boolean) jTablePresencas.getValueAt(3, 2);
+       
+        this.dispose();
+         Avisos.presencaRegistrada();
         
-        
-        
+
     }//GEN-LAST:event_jButtonSalvarActionPerformed
 
     private void jTextFieldTituloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldTituloActionPerformed
@@ -330,7 +362,6 @@ public class Presencas extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonCancelar;
