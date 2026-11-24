@@ -30,7 +30,6 @@ public class Principal extends javax.swing.JFrame {
     // ================================
     // VARIÁVEIS E CONSTANTES
     // ================================
-
     private DefaultTableModel modeloDaTabela;
 
     public Principal() {
@@ -256,7 +255,7 @@ public class Principal extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Código", "Categoria", "Eixo", "Local", "Título", "Instituição", "Orientador(a)"
+                "Código", "Categoria", "Eixo Temático", "Local", "Título", "Instituição", "Orientador(a)"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -418,27 +417,23 @@ public class Principal extends javax.swing.JFrame {
         // ================================
         // PROCESSAMENTO
         // ================================
+        opcao = seletor.showOpenDialog(this);
 
-         opcao = seletor.showOpenDialog(this);
+        if (opcao != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
 
-         if (opcao != JFileChooser.APPROVE_OPTION) {
-             return;
-         }
+        caminho = seletor.getSelectedFile().toPath();
 
-         caminho = seletor.getSelectedFile().toPath();
+        // ================================
+        // PROCESSAMENTO
+        // ================================
+        try {
 
-         // ================================
-         // PROCESSAMENTO
-         // ================================
+            manipulador = new ManipulacaoDeArquivos();
 
-         try {
-
-             manipulador = new ManipulacaoDeArquivos();
-
-             // Solicitar a importação ao controlador
-             listaTrabalhos = manipulador.importarCSV(caminho);
-             
-             
+            // Solicitar a importação ao controlador
+            listaTrabalhos = manipulador.importarCSV(caminho);
 
             // ================================
             // SAÍDA DE DADOS
@@ -475,26 +470,40 @@ public class Principal extends javax.swing.JFrame {
                     matrizTrabalhos[linha][6] // Orientador(a)
                 });
             }*/
-            
-             JOptionPane.showMessageDialog(
-                 this,
-                 listaTrabalhos.size()
-                     + " trabalhos importados com sucesso."
-             );
+            DefaultTableModel model = new DefaultTableModel() {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return false;
+                }
+            };
+            model.addColumn("Código");
+            model.addColumn("Categoria");
+            model.addColumn("Eixo Temático");
+            model.addColumn("Local");
+            model.addColumn("Título");
+            model.addColumn("Instituição");
+            model.addColumn("Orientador(a)");
+
+            jTableTrabalhos.setModel(model);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    listaTrabalhos.size()
+                    + " trabalhos importados com sucesso."
+            );
 
         } catch (IOException e) {
 
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Erro ao importar o arquivo CSV:\n"
+                    + e.getMessage(),
+                    "Erro na importação",
+                    JOptionPane.ERROR_MESSAGE
+            );
 
-             JOptionPane.showMessageDialog(
-                 this,
-                 "Erro ao importar o arquivo CSV:\n"
-                     + e.getMessage(),
-                 "Erro na importação",
-                 JOptionPane.ERROR_MESSAGE
-             );
-            
-         }
-         
+        }
+
     }//GEN-LAST:event_jMenuImportarDadosMouseClicked
 
     private void jButtonMarcarPresencaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMarcarPresencaActionPerformed
@@ -505,25 +514,23 @@ public class Principal extends javax.swing.JFrame {
         int intCategoria = 0, intLocal = 0, intEixo = 0;
         String categoria = "", local = "", eixo = "";
         Orientador orientador = new Orientador(nome);
-        
+
         if (linhaSelecionada >= 0) {
             int codigo = Integer.parseInt(jTableTrabalhos.getValueAt(linhaSelecionada, 0).toString());
             //System.out.println("bbbbb");
-            System.out.println("codigo: "+codigo);
+            System.out.println("codigo: " + codigo);
 
             for (Trabalho trabalho : listaTrabalhos) {
-                System.out.println("codigo lista: "+trabalho.getCodigo());
+                System.out.println("codigo lista: " + trabalho.getCodigo());
                 if (Integer.valueOf(trabalho.getCodigo()).equals(codigo)) {
-                   // System.out.println("aaaa");
+                    // System.out.println("aaaa");
                     titulo = trabalho.getTitulo();
                     instituicao = trabalho.getInstituicao();
                     orientador = trabalho.getOrientador();
                     intCategoria = trabalho.getCategoria();
                     intLocal = trabalho.getLocalExposicao();
                     intEixo = trabalho.getEixoTematico();
-                    
-                    
-                    
+
                 }
             }
             Presencas presenca = new Presencas(titulo, instituicao, orientador, categoria, eixo, local);
