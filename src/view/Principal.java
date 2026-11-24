@@ -255,7 +255,7 @@ public class Principal extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Código", "Categoria", "Eixo", "Local", "Título", "Instituição", "Orientador(a)"
+                "Código", "Categoria", "Eixo Temático", "Local", "Título", "Instituição", "Orientador(a)"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -510,6 +510,7 @@ public class Principal extends javax.swing.JFrame {
         String nome = "a";
         int intCategoria = 0, intLocal = 0, intEixo = 0;
         String categoria = "", local = "", eixo = "";
+
         //Orientador orientador = new Orientador(nome);
 
         if (linhaSelecionada >= 0) {
