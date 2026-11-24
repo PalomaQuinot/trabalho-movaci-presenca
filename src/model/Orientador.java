@@ -13,6 +13,5 @@ public class Orientador extends Pessoa{
     
     public Orientador (String nome){
         super.nome = nome;
-        
     }
 }

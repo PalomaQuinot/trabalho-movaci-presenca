@@ -30,7 +30,6 @@ public class Principal extends javax.swing.JFrame {
     // ================================
     // VARIÁVEIS E CONSTANTES
     // ================================
-
     private DefaultTableModel modeloDaTabela;
 
     public Principal() {
@@ -418,33 +417,42 @@ public class Principal extends javax.swing.JFrame {
         // ================================
         // PROCESSAMENTO
         // ================================
+        opcao = seletor.showOpenDialog(this);
 
-         opcao = seletor.showOpenDialog(this);
+        if (opcao != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
 
-         if (opcao != JFileChooser.APPROVE_OPTION) {
-             return;
-         }
+        caminho = seletor.getSelectedFile().toPath();
 
-         caminho = seletor.getSelectedFile().toPath();
+        // ================================
+        // PROCESSAMENTO
+        // ================================
+        try {
 
-         // ================================
-         // PROCESSAMENTO
-         // ================================
+            manipulador = new ManipulacaoDeArquivos();
 
-         try {
-
-             manipulador = new ManipulacaoDeArquivos();
-
-             // Solicitar a importação ao controlador
-             listaTrabalhos = manipulador.importarCSV(caminho);
-             
-             
+            // Solicitar a importação ao controlador
+            listaTrabalhos = manipulador.importarCSV(caminho);
 
             // ================================
             // SAÍDA DE DADOS
             // ================================
             // Limpar os registros anteriores
             modeloDaTabela.setRowCount(0);
+
+            for (Trabalho trabalho : listaTrabalhos) {
+                modeloDaTabela.addRow(new Object[]{
+                    trabalho.getCodigo(),
+                    obterCategoria(trabalho.getCategoria()),
+                    obterEixoTematico(trabalho.getEixoTematico()),
+                    obterLocalExposicao(trabalho.getLocalExposicao()),
+                    trabalho.getTitulo(),
+                    trabalho.getInstituicao(),
+                    trabalho.getOrientador()
+                });
+
+            }
 
             // Exibir os dados na tabela
             /* for (linha = 0;
@@ -475,26 +483,24 @@ public class Principal extends javax.swing.JFrame {
                     matrizTrabalhos[linha][6] // Orientador(a)
                 });
             }*/
-            
-             JOptionPane.showMessageDialog(
-                 this,
-                 listaTrabalhos.size()
-                     + " trabalhos importados com sucesso."
-             );
+            JOptionPane.showMessageDialog(
+                    this,
+                    listaTrabalhos.size()
+                    + " trabalhos importados com sucesso."
+            );
 
         } catch (IOException e) {
 
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Erro ao importar o arquivo CSV:\n"
+                    + e.getMessage(),
+                    "Erro na importação",
+                    JOptionPane.ERROR_MESSAGE
+            );
 
-             JOptionPane.showMessageDialog(
-                 this,
-                 "Erro ao importar o arquivo CSV:\n"
-                     + e.getMessage(),
-                 "Erro na importação",
-                 JOptionPane.ERROR_MESSAGE
-             );
-            
-         }
-         
+        }
+
     }//GEN-LAST:event_jMenuImportarDadosMouseClicked
 
     private void jButtonMarcarPresencaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMarcarPresencaActionPerformed
@@ -504,30 +510,28 @@ public class Principal extends javax.swing.JFrame {
         String nome = "a";
         int intCategoria = 0, intLocal = 0, intEixo = 0;
         String categoria = "", local = "", eixo = "";
-        Orientador orientador = new Orientador(nome);
-        
+        //Orientador orientador = new Orientador(nome);
+
         if (linhaSelecionada >= 0) {
             int codigo = Integer.parseInt(jTableTrabalhos.getValueAt(linhaSelecionada, 0).toString());
             //System.out.println("bbbbb");
-            System.out.println("codigo: "+codigo);
+            System.out.println("codigo: " + codigo);
 
             for (Trabalho trabalho : listaTrabalhos) {
-                System.out.println("codigo lista: "+trabalho.getCodigo());
+                System.out.println("codigo lista: " + trabalho.getCodigo());
                 if (Integer.valueOf(trabalho.getCodigo()).equals(codigo)) {
-                   // System.out.println("aaaa");
+                    // System.out.println("aaaa");
                     titulo = trabalho.getTitulo();
                     instituicao = trabalho.getInstituicao();
-                    orientador = trabalho.getOrientador();
+                   // orientador = trabalho.getOrientador();
                     intCategoria = trabalho.getCategoria();
                     intLocal = trabalho.getLocalExposicao();
                     intEixo = trabalho.getEixoTematico();
-                    
-                    
-                    
+
                 }
             }
-            Presencas presenca = new Presencas(titulo, instituicao, orientador, categoria, eixo, local);
-            presenca.setVisible(true);
+           // Presencas presenca = new Presencas(titulo, instituicao, orientador, categoria, eixo, local);
+            //presenca.setVisible(true);
 
         } else {
             Avisos.selecionarLinha();
@@ -567,46 +571,46 @@ public class Principal extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButtonFiltrarActionPerformed
 
-    private String obterCategoria(String codigo) {
+    private String obterCategoria(int codigo) {
 
-        switch (codigo.trim()) {
-            case "1":
+        switch (codigo) {
+            case 1:
                 return "Fundamental 1";
-            case "2":
+            case 2:
                 return "Fundamental 2";
             default:
                 return "Código inválido";
         }
     }
 
-    private String obterEixoTematico(String codigo) {
+    private String obterEixoTematico(int codigo) {
 
-        switch (codigo.trim()) {
-            case "1":
+        switch (codigo) {
+            case 1:
                 return "Ciências da Natureza e suas tecnologias";
-            case "2":
+            case 2:
                 return "Ciências Humanas e suas tecnologias";
-            case "3":
+            case 3:
                 return "Linguagens, Códigos e suas tecnologias";
-            case "4":
+            case 4:
                 return "Matemática e suas tecnologias";
             default:
                 return "Código inválido";
         }
     }
 
-    private String obterLocalExposicao(String codigo) {
+    private String obterLocalExposicao(int codigo) {
 
-        switch (codigo.trim()) {
-            case "1":
+        switch (codigo) {
+            case 1:
                 return "Bloco Oficinas 1";
-            case "2":
+            case 2:
                 return "Bloco Oficinas 2";
-            case "3":
+            case 3:
                 return "Tenda 1";
-            case "4":
+            case 4:
                 return "Tenda 2";
-            case "5":
+            case 5:
                 return "Bloco Convivência";
             default:
                 return "Código inválido";

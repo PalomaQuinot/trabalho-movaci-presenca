@@ -56,19 +56,19 @@ public class Trabalho {
     }
 
     public Estudante getEstudante1() {
-        return estudante1;
+        return this.estudante1;
     }
 
     public Estudante getEstudante2() {
-        return estudante2;
+        return this.estudante2;
     }
 
     public Estudante getEstudante3() {
-        return estudante3;
+        return this.estudante3;
     }
 
-    public Orientador getOrientador() {
-        return orientador;
+    public String getOrientador() {
+        return orientador.getNome();
     }
 
     public void setCodigo(int codigo) {
