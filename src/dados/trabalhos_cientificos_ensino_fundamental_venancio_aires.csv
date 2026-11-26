@@ -1,26 +1,26 @@
-﻿Código;Categoria;Eixo temático;Local de exposição;Título;Instituição;Professor(a) orientador(a);Estudante 1;Presença;Estudante 2;Presença;Estudante 3;Presença
-1;1;1;1;Compostagem de resíduos orgânicos na escola;EMEF Benno Breunig;Roberta Martins;Camila Rodrigues;0;Eduardo Pereira;0;Renato Almeida;0
-2;1;1;2;Horta escolar com reaproveitamento de água;EMEF Alfredo Scherer;Mariana Costa;Luiza Ferreira;0;Pedro Nunes;0;Ana Clara Souza;0
-3;1;2;3;Memórias dos moradores do nosso bairro;EMEF Cidade Nova;Patrícia Gomes;Bruno Lima;0;Isabela Martins;0;João Pedro Alves;0
-4;1;3;4;Contos populares da nossa comunidade;EMEF Professor Odila Rosa Scherer;Denise Fagundes;Sofia Carvalho;0;Miguel Oliveira;0;Laura Becker;0
-5;1;4;5;Matemática nas brincadeiras tradicionais;EMEF José Duarte de Macedo;Ana Paula Ribeiro;Gabriel Souza;0;Manuela Klein;0;Arthur Weber;0
-6;1;1;1;Pequenos cientistas: germinação do feijão;EMEF Otto Gustavo Daniel Brands;Juliana Ferreira;Helena Müller;0;Davi Cardoso;0;Lívia Fischer;0
-7;1;1;2;Separação de resíduos e reciclagem na escola;EMEF Reynaldo Hugo Döring;Carlos Eduardo Lima;Marcos Vinícius Costa;0;Alice Schneider;0;Rafael Gomes;0
-8;1;2;3;Brinquedos e costumes de outras gerações;EMEF Brígida do Nascimento;Luciana Schneider;Beatriz Martins;0;Enzo Pereira;0;Maria Eduarda Lima;0
-9;1;3;4;Jornal da turma: notícias da escola;EMEF 11 de Maio;Fernanda Alves;Vitor Hugo Nunes;0;Clara Ribeiro;0;Samuel Costa;0
-10;1;4;5;Formas geométricas na arquitetura da cidade;EMEF Benno Breunig;Ricardo Oliveira;Isadora Alves;0;Theo Martins;0;Yasmin Ferreira;0
-11;2;1;1;Qualidade da água: observação e conscientização;EMEF Alfredo Scherer;Camila Rodrigues;Gustavo Lima;0;Nicole Souza;0;Felipe Becker;0
-12;2;1;2;Biodiversidade no entorno da escola;EMEF Cidade Nova;Marcelo Souza;Lara Müller;0;Henrique Fischer;0;Valentina Gomes;0
-13;2;2;3;A história da imigração em Venâncio Aires;EMEF Professor Odila Rosa Scherer;Marta Silveira;Daniela Costa;0;Caio Oliveira;0;Melissa Weber;0
-14;2;2;4;Patrimônio cultural e identidade local;EMEF José Duarte de Macedo;Sônia Carvalho;Arthur Ribeiro;0;Laura Nunes;0;Pedro Henrique Alves;0
-15;2;3;5;Podcast escolar sobre meio ambiente;EMEF Otto Gustavo Daniel Brands;Paulo Henrique Costa;Ana Beatriz Martins;0;Lucas Schneider;0;Marina Pereira;0
-16;2;3;1;Leitura digital: histórias em novos formatos;EMEF Reynaldo Hugo Döring;Denise Fagundes;Rafaela Lima;0;Bernardo Souza;0;Luana Becker;0
-17;2;4;2;Estatística do desperdício de alimentos;EMEF Brígida do Nascimento;Cláudia Mendes;Eduarda Costa;0;Murilo Ferreira;0;Júlia Cardoso;0
-18;2;4;3;Matemática financeira no cotidiano familiar;EMEF 11 de Maio;Renato Almeida;Matheus Oliveira;0;Cecília Müller;0;Davi Nunes;0
-19;2;1;4;Energia solar: possibilidades para a escola;EMEF Benno Breunig;André Martins;Lorenzo Gomes;0;Maria Luiza Costa;0;João Miguel Fischer;0
-20;2;1;5;Polinizadores e sua importância para os alimentos;EMEF Alfredo Scherer;Patrícia Gomes;Elisa Schneider;0;Bento Ribeiro;0;Amanda Souza;0
-21;2;2;1;Mapeamento de espaços verdes do bairro;EMEF Cidade Nova;Tiago Nunes;Isabelly Martins;0;Antônio Lima;0;Emanuelly Alves;0
-22;2;3;2;Dicionário ilustrado de expressões regionais;EMEF Professor Odila Rosa Scherer;Luciana Schneider;Pietro Carvalho;0;Esther Weber;0;Vinícius Pereira;0
-23;2;4;3;Probabilidade em jogos de tabuleiro;EMEF José Duarte de Macedo;Ana Paula Ribeiro;Catarina Souza;0;Leonardo Martins;0;Samuel Becker;0
-24;2;1;4;Microplásticos e resíduos no ambiente;EMEF Otto Gustavo Daniel Brands;Carlos Eduardo Lima;Luísa Fischer;0;Gabriel Schneider;0;Manuela Costa;0
-25;2;2;5;Transformações da paisagem urbana de Venâncio Aires;EMEF Reynaldo Hugo Döring;Marta Silveira;Heitor Oliveira;0;Alice Pereira;0;Miguel Ribeiro;0
+Codigo; Categoria; Eixo Tematico; Local; Titulo; Instituicao; Orientador; Estudante 1; Presenca 1; Estudante 2; Presenca 2; Estudante 3; Presenca 3
+1; 1; 1; 1; Compostagem de resíduos orgânicos na escola; EMEF Benno Breunig; Roberta Martins; Camila Rodrigues; 1; Eduardo Pereira; 1; Renato Almeida; 1
+2; 1; 1; 2; Horta escolar com reaproveitamento de água; EMEF Alfredo Scherer; Mariana Costa; Luiza Ferreira; 0; Pedro Nunes; 0; Ana Clara Souza; 0
+3; 1; 2; 3; Memórias dos moradores do nosso bairro; EMEF Cidade Nova; Patrícia Gomes; Bruno Lima; 0; Isabela Martins; 1; João Pedro Alves; 0
+4; 1; 3; 4; Contos populares da nossa comunidade; EMEF Professor Odila Rosa Scherer; Denise Fagundes; Sofia Carvalho; 0; Miguel Oliveira; 0; Laura Becker; 0
+5; 1; 4; 5; Matemática nas brincadeiras tradicionais; EMEF José Duarte de Macedo; Ana Paula Ribeiro; Gabriel Souza; 0; Manuela Klein; 0; Arthur Weber; 0
+6; 1; 1; 1; Pequenos cientistas: germinação do feijão; EMEF Otto Gustavo Daniel Brands; Juliana Ferreira; Helena Müller; 0; Davi Cardoso; 0; Lívia Fischer; 0
+7; 1; 1; 2; Separação de resíduos e reciclagem na escola; EMEF Reynaldo Hugo Döring; Carlos Eduardo Lima; Marcos Vinícius Costa; 0; Alice Schneider; 0; Rafael Gomes; 0
+8; 1; 2; 3; Brinquedos e costumes de outras gerações; EMEF Brígida do Nascimento; Luciana Schneider; Beatriz Martins; 0; Enzo Pereira; 0; Maria Eduarda Lima; 0
+9; 1; 3; 4; Jornal da turma: notícias da escola; EMEF 11 de Maio; Fernanda Alves; Vitor Hugo Nunes; 0; Clara Ribeiro; 0; Samuel Costa; 0
+10; 1; 4; 5; Formas geométricas na arquitetura da cidade; EMEF Benno Breunig; Ricardo Oliveira; Isadora Alves; 0; Theo Martins; 0; Yasmin Ferreira; 0
+11; 2; 1; 1; Qualidade da água: observação e conscientização; EMEF Alfredo Scherer; Camila Rodrigues; Gustavo Lima; 0; Nicole Souza; 0; Felipe Becker; 0
+12; 2; 1; 2; Biodiversidade no entorno da escola; EMEF Cidade Nova; Marcelo Souza; Lara Müller; 0; Henrique Fischer; 0; Valentina Gomes; 0
+13; 2; 2; 3; A história da imigração em Venâncio Aires; EMEF Professor Odila Rosa Scherer; Marta Silveira; Daniela Costa; 0; Caio Oliveira; 0; Melissa Weber; 0
+14; 2; 2; 4; Patrimônio cultural e identidade local; EMEF José Duarte de Macedo; Sônia Carvalho; Arthur Ribeiro; 0; Laura Nunes; 0; Pedro Henrique Alves; 0
+15; 2; 3; 5; Podcast escolar sobre meio ambiente; EMEF Otto Gustavo Daniel Brands; Paulo Henrique Costa; Ana Beatriz Martins; 0; Lucas Schneider; 0; Marina Pereira; 0
+16; 2; 3; 1; Leitura digital: histórias em novos formatos; EMEF Reynaldo Hugo Döring; Denise Fagundes; Rafaela Lima; 0; Bernardo Souza; 0; Luana Becker; 0
+17; 2; 4; 2; Estatística do desperdício de alimentos; EMEF Brígida do Nascimento; Cláudia Mendes; Eduarda Costa; 0; Murilo Ferreira; 0; Júlia Cardoso; 0
+18; 2; 4; 3; Matemática financeira no cotidiano familiar; EMEF 11 de Maio; Renato Almeida; Matheus Oliveira; 0; Cecília Müller; 0; Davi Nunes; 0
+19; 2; 1; 4; Energia solar: possibilidades para a escola; EMEF Benno Breunig; André Martins; Lorenzo Gomes; 0; Maria Luiza Costa; 0; João Miguel Fischer; 0
+20; 2; 1; 5; Polinizadores e sua importância para os alimentos; EMEF Alfredo Scherer; Patrícia Gomes; Elisa Schneider; 1; Bento Ribeiro; 0; Amanda Souza; 0
+21; 2; 2; 1; Mapeamento de espaços verdes do bairro; EMEF Cidade Nova; Tiago Nunes; Isabelly Martins; 0; Antônio Lima; 0; Emanuelly Alves; 0
+22; 2; 3; 2; Dicionário ilustrado de expressões regionais; EMEF Professor Odila Rosa Scherer; Luciana Schneider; Pietro Carvalho; 0; Esther Weber; 0; Vinícius Pereira; 0
+23; 2; 4; 3; Probabilidade em jogos de tabuleiro; EMEF José Duarte de Macedo; Ana Paula Ribeiro; Catarina Souza; 0; Leonardo Martins; 0; Samuel Becker; 0
+24; 2; 1; 4; Microplásticos e resíduos no ambiente; EMEF Otto Gustavo Daniel Brands; Carlos Eduardo Lima; Luísa Fischer; 0; Gabriel Schneider; 0; Manuela Costa; 0
+25; 2; 2; 5; Transformações da paisagem urbana de Venâncio Aires; EMEF Reynaldo Hugo Döring; Marta Silveira; Heitor Oliveira; 0; Alice Pereira; 0; Miguel Ribeiro; 0

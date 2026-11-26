@@ -358,6 +358,11 @@ public class Principal extends javax.swing.JFrame {
         jMenuBar1.add(jMenuImportarDados);
 
         jMenuSobre.setText("Sobre");
+        jMenuSobre.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jMenuSobreMouseClicked(evt);
+            }
+        });
         jMenuBar1.add(jMenuSobre);
 
         setJMenuBar(jMenuBar1);
@@ -606,6 +611,13 @@ public class Principal extends javax.swing.JFrame {
 
 
     }//GEN-LAST:event_jButtonSalvarPresencasActionPerformed
+
+    private void jMenuSobreMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenuSobreMouseClicked
+        // TODO add your handling code here:
+        
+        
+        
+    }//GEN-LAST:event_jMenuSobreMouseClicked
 
     private String obterCategoria(int codigo) {
 

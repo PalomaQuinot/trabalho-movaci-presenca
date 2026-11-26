@@ -5,13 +5,13 @@
         <group>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/view/Principal.java</file>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/controller/ManipulacaoDeArquivos.java</file>
-            <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/dados/trabalhos_cientificos_ensino_fundamental_venancio_aires.csv</file>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/model/Trabalho.java</file>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/controller/MapaTrabalhos.java</file>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/model/Estudante.java</file>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/model/Orientador.java</file>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/model/Pessoa.java</file>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/view/Presencas.java</file>
+            <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/controller/Relatorio.java</file>
         </group>
     </open-files>
 </project-private>
