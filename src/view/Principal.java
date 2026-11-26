@@ -6,6 +6,10 @@ Data: 01/12/2026
  */
 package view;
 
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import controller.ManipulacaoDeArquivos;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -14,6 +18,7 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import controller.Avisos;
 import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
 import model.Estudante;
 import model.Orientador;
 import model.Trabalho;
@@ -27,6 +32,7 @@ public class Principal extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Principal.class.getName());
     private ArrayList<Trabalho> listaTrabalhos = new ArrayList<>();
     private Path caminho;
+    private AtomicBoolean salvar = new AtomicBoolean(true);
     //ArrayList<Trabalho> listaTrabalhosFiltrar = new ArrayList<>();
 
     // ================================
@@ -46,6 +52,30 @@ public class Principal extends javax.swing.JFrame {
         );*/
         //this.setExtendedState(Principal.NORMAL);
         //this.pack();
+        setDefaultCloseOperation(Principal.DO_NOTHING_ON_CLOSE);
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                if (!salvar.get()) {
+                    int opcao = JOptionPane.showConfirmDialog(
+                            Principal.this,
+                            "Deseja sair sem salvar?",
+                            "",
+                            JOptionPane.YES_NO_OPTION,
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
+
+                    // 3. Fecha APENAS a segunda tela se clicar em "Sim"
+                    if (opcao == JOptionPane.YES_OPTION) {
+                        dispose();
+                    }
+                }else{
+                    dispose();
+                }
+            }
+        });
+
     }
 
     /**
@@ -425,7 +455,7 @@ public class Principal extends javax.swing.JFrame {
         // ================================
         JFileChooser seletor;
         int opcao;
-        
+
         ManipulacaoDeArquivos manipulador;
         int linha;
 
@@ -536,7 +566,7 @@ public class Principal extends javax.swing.JFrame {
 
             for (Trabalho trabalho : listaTrabalhos) {
                 if (Integer.valueOf(trabalho.getCodigo()).equals(codigo)) {
-                    Presencas presenca = new Presencas(trabalho);
+                    Presencas presenca = new Presencas(trabalho, salvar);
                     presenca.setVisible(true);
                 }
             }
@@ -604,8 +634,9 @@ public class Principal extends javax.swing.JFrame {
             String matriz[][] = controller.ManipulacaoDeArquivos.transformarMatriz(listaTrabalhos);
             controller.Relatorio.gerarArquivo(matriz, this.caminho);
 
+            salvar.set(true);
             controller.Avisos.presencasSalvas();
-        }else{
+        } else {
             Avisos.tabelaVazia();
         }
 
@@ -614,8 +645,8 @@ public class Principal extends javax.swing.JFrame {
 
     private void jMenuSobreMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenuSobreMouseClicked
         // TODO add your handling code here:
-        
-        
+        Sobre sobre = new Sobre();
+        sobre.setVisible(true);
         
     }//GEN-LAST:event_jMenuSobreMouseClicked
 

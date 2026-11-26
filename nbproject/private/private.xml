@@ -3,6 +3,7 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
+<<<<<<< HEAD
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/view/Principal.java</file>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/controller/ManipulacaoDeArquivos.java</file>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/model/Trabalho.java</file>
@@ -12,6 +13,15 @@
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/model/Pessoa.java</file>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/view/Presencas.java</file>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/controller/Relatorio.java</file>
+=======
+            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/view/Principal.java</file>
+            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/view/Presencas.java</file>
+            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/model/Pessoa.java</file>
+            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/model/Trabalho.java</file>
+            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/controller/ManipulacaoDeArquivos.java</file>
+            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/controller/Relatorio.java</file>
+            <file>file:/C:/Users/paloma/Documents/NetBeansProjects/TrabalhoMovaci/src/controller/Avisos.java</file>
+>>>>>>> 6a2760c97717b594dde0a96c1234a4f8bf54c602
         </group>
     </open-files>
 </project-private>

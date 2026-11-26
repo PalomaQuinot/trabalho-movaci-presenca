@@ -7,6 +7,7 @@ package view;
 import javax.swing.table.DefaultTableModel;
 import model.*;
 import controller.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import view.Principal;
 
 /**
@@ -24,16 +25,19 @@ public class Presencas extends javax.swing.JFrame {
     Estudante estudante2 = new Estudante("", false);
     Estudante estudante3 = new Estudante("", false);
     Trabalho trabalho = new Trabalho(0, 0, 0, 0, "", "", orienta, estudante1, estudante2, estudante3);
+    AtomicBoolean salvar;
     
     /**
      * Creates new form Presencas
      */
     
     
-    public Presencas(Trabalho trabalho) {
+    public Presencas(Trabalho trabalho, AtomicBoolean salvar) {
         initComponents();
         modeloDaTabela = (DefaultTableModel) jTablePresencas.getModel();
         jTablePresencas.setRowHeight(22);
+        
+        this.salvar = salvar;
 
         this.trabalho = trabalho;
         jTextFieldTitulo.setText(trabalho.getTitulo());
@@ -55,6 +59,8 @@ public class Presencas extends javax.swing.JFrame {
             trabalho.getEstudante3().getNome(),
             trabalho.getEstudante3().getPresenca()
         });
+        
+        setDefaultCloseOperation(Presencas.DISPOSE_ON_CLOSE);
 
     }
 
@@ -91,7 +97,7 @@ public class Presencas extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTablePresencas = new javax.swing.JTable();
         jButtonCancelar = new javax.swing.JButton();
-        jButtonSalvar = new javax.swing.JButton();
+        jButtonConfirmarPresencas = new javax.swing.JButton();
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(255, 255, 255));
@@ -272,9 +278,9 @@ public class Presencas extends javax.swing.JFrame {
         jButtonCancelar.setText("  Cancelar");
         jButtonCancelar.addActionListener(this::jButtonCancelarActionPerformed);
 
-        jButtonSalvar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/pessoas.png"))); // NOI18N
-        jButtonSalvar.setText("Confirmar presenças");
-        jButtonSalvar.addActionListener(this::jButtonSalvarActionPerformed);
+        jButtonConfirmarPresencas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/pessoas.png"))); // NOI18N
+        jButtonConfirmarPresencas.setText("Confirmar presenças");
+        jButtonConfirmarPresencas.addActionListener(this::jButtonConfirmarPresencasActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -284,7 +290,7 @@ public class Presencas extends javax.swing.JFrame {
                 .addGap(24, 24, 24)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jButtonSalvar)
+                        .addComponent(jButtonConfirmarPresencas)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jButtonCancelar))
                     .addComponent(jPanel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -301,7 +307,7 @@ public class Presencas extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButtonConfirmarPresencas, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(26, Short.MAX_VALUE))
         );
 
@@ -334,10 +340,12 @@ public class Presencas extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarActionPerformed
+        //this.salvar.set(true);
         this.dispose();
+        
     }//GEN-LAST:event_jButtonCancelarActionPerformed
 
-    private void jButtonSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarActionPerformed
+    private void jButtonConfirmarPresencasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonConfirmarPresencasActionPerformed
         boolean presenca1, presenca2, presenca3;
 
         presenca1 = (Boolean) jTablePresencas.getValueAt(0, 1);
@@ -348,12 +356,13 @@ public class Presencas extends javax.swing.JFrame {
         this.trabalho.getEstudante2().setPresenca(presenca2);
         this.trabalho.getEstudante3().setPresenca(presenca3);
         
-       
+       this.salvar.set(false);
         this.dispose();
          Avisos.presencaRegistrada();
         
-
-    }//GEN-LAST:event_jButtonSalvarActionPerformed
+        
+        
+    }//GEN-LAST:event_jButtonConfirmarPresencasActionPerformed
 
     private void jTextFieldTituloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldTituloActionPerformed
         // TODO add your handling code here:
@@ -365,7 +374,7 @@ public class Presencas extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonCancelar;
-    private javax.swing.JButton jButtonSalvar;
+    private javax.swing.JButton jButtonConfirmarPresencas;
     private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
