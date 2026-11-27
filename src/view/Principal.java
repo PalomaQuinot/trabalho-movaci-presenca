@@ -113,6 +113,7 @@ public class Principal extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jButtonMarcarPresenca = new javax.swing.JButton();
         jButtonSalvarPresencas = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenuImportarDados = new javax.swing.JMenu();
         jMenuSobre = new javax.swing.JMenu();
@@ -326,6 +327,10 @@ public class Principal extends javax.swing.JFrame {
         jButtonSalvarPresencas.setText("  Salvar presenças");
         jButtonSalvarPresencas.addActionListener(this::jButtonSalvarPresencasActionPerformed);
 
+        jButton1.setText("Visualizar Presenças");
+        jButton1.setPreferredSize(new java.awt.Dimension(130, 24));
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
@@ -338,7 +343,9 @@ public class Principal extends javax.swing.JFrame {
                         .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel5Layout.createSequentialGroup()
                             .addComponent(jButtonMarcarPresenca)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(jButtonSalvarPresencas))
+                            .addComponent(jButtonSalvarPresencas)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 811, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(20, Short.MAX_VALUE))
         );
@@ -352,7 +359,8 @@ public class Principal extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonMarcarPresenca, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonSalvarPresencas, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButtonSalvarPresencas, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
@@ -554,14 +562,12 @@ public class Principal extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenuImportarDadosMouseClicked
 
     private void jButtonMarcarPresencaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMarcarPresencaActionPerformed
-        //System.out.println("sadasd");
 
         int linhaSelecionada = jTableTrabalhos.getSelectedRow();
 
         if (linhaSelecionada >= 0) {
             int codigo = Integer.parseInt(jTableTrabalhos.getValueAt(linhaSelecionada, 0).toString());
-
-            //System.out.println("bbbbb");
+            
             System.out.println("codigo: " + codigo);
 
             for (Trabalho trabalho : listaTrabalhos) {
@@ -650,6 +656,16 @@ public class Principal extends javax.swing.JFrame {
         
     }//GEN-LAST:event_jMenuSobreMouseClicked
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        for (Trabalho t : listaTrabalhos) {
+            System.out.println(t.getCodigo());
+        }
+        
+        VisaoGeralPresencas visaoGeral = new VisaoGeralPresencas(listaTrabalhos);
+        visaoGeral.setVisible(true);
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     private String obterCategoria(int codigo) {
 
         switch (codigo) {
@@ -722,6 +738,7 @@ public class Principal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButtonFiltrar;
     private javax.swing.JButton jButtonMarcarPresenca;
     private javax.swing.JButton jButtonSalvarPresencas;
