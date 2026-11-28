@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import model.Estudante;
 import model.Orientador;
+import controller.Conversor;
 import model.Trabalho;
 
 /**
@@ -33,8 +34,6 @@ public class Principal extends javax.swing.JFrame {
     private ArrayList<Trabalho> listaTrabalhos = new ArrayList<>();
     private Path caminho;
     private AtomicBoolean salvar = new AtomicBoolean(true);
-    //ArrayList<Trabalho> listaTrabalhosFiltrar = new ArrayList<>();
-
     // ================================
     // VARIÁVEIS E CONSTANTES
     // ================================
@@ -44,14 +43,7 @@ public class Principal extends javax.swing.JFrame {
         initComponents();
         modeloDaTabela = (DefaultTableModel) jTableTrabalhos.getModel();
         jTableTrabalhos.setRowHeight(20);
-        //ajustarLarguraColunas(); 
 
-        //Redimensionamento automático da tela
-        /*setExtendedState(
-            javax.swing.JFrame.MAXIMIZED_BOTH
-        );*/
-        //this.setExtendedState(Principal.NORMAL);
-        //this.pack();
         setDefaultCloseOperation(Principal.DO_NOTHING_ON_CLOSE);
 
         addWindowListener(new WindowAdapter() {
@@ -70,7 +62,7 @@ public class Principal extends javax.swing.JFrame {
                     if (opcao == JOptionPane.YES_OPTION) {
                         dispose();
                     }
-                }else{
+                } else {
                     dispose();
                 }
             }
@@ -113,7 +105,7 @@ public class Principal extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jButtonMarcarPresenca = new javax.swing.JButton();
         jButtonSalvarPresencas = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
+        jButtonVisualizar = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenuImportarDados = new javax.swing.JMenu();
         jMenuSobre = new javax.swing.JMenu();
@@ -327,9 +319,10 @@ public class Principal extends javax.swing.JFrame {
         jButtonSalvarPresencas.setText("  Salvar presenças");
         jButtonSalvarPresencas.addActionListener(this::jButtonSalvarPresencasActionPerformed);
 
-        jButton1.setText("Visualizar Presenças");
-        jButton1.setPreferredSize(new java.awt.Dimension(130, 24));
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        jButtonVisualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/visualizar (1).png"))); // NOI18N
+        jButtonVisualizar.setText("Visualizar Presenças");
+        jButtonVisualizar.setPreferredSize(new java.awt.Dimension(130, 24));
+        jButtonVisualizar.addActionListener(this::jButtonVisualizarActionPerformed);
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -342,10 +335,10 @@ public class Principal extends javax.swing.JFrame {
                     .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel5Layout.createSequentialGroup()
                             .addComponent(jButtonMarcarPresenca)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addGap(18, 18, 18)
                             .addComponent(jButtonSalvarPresencas)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGap(18, 18, 18)
+                            .addComponent(jButtonVisualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 811, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(20, Short.MAX_VALUE))
         );
@@ -360,7 +353,7 @@ public class Principal extends javax.swing.JFrame {
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonMarcarPresenca, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButtonSalvarPresencas, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButtonVisualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
@@ -420,41 +413,6 @@ public class Principal extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void ajustarLarguraColunas() {
-
-        // ================================
-        // VARIÁVEIS E CONSTANTES
-        // ================================
-        int[] larguras;
-        int coluna;
-
-        // ================================
-        // INICIALIZAÇÕES
-        // ================================
-        larguras = new int[]{
-            60, // Código
-            100, // Categoria
-            270, // Eixo temático
-            150, // Local de exposição
-            300, // Título
-            230, // Instituição
-            200 // Professor(a) orientador(a)
-        };
-
-        // ================================
-        // PROCESSAMENTO
-        // ================================
-        for (coluna = 0;
-                coluna < larguras.length;
-                coluna++) {
-
-            jTableTrabalhos.getColumnModel()
-                    .getColumn(coluna)
-                    .setPreferredWidth(larguras[coluna]);
-        }
-
-    }
-
 
     private void jMenuImportarDadosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenuImportarDadosMouseClicked
 
@@ -502,45 +460,15 @@ public class Principal extends javax.swing.JFrame {
             for (Trabalho trabalho : listaTrabalhos) {
                 modeloDaTabela.addRow(new Object[]{
                     trabalho.getCodigo(),
-                    obterCategoria(trabalho.getCategoria()),
-                    obterEixoTematico(trabalho.getEixoTematico()),
-                    obterLocalExposicao(trabalho.getLocalExposicao()),
+                    Conversor.obterCategoria(trabalho.getCategoria()),
+                    Conversor.obterEixoTematico(trabalho.getEixoTematico()),
+                    Conversor.obterLocalExposicao(trabalho.getLocalExposicao()),
                     trabalho.getTitulo(),
                     trabalho.getInstituicao(),
                     trabalho.getOrientador()
                 });
 
             }
-
-            // Exibir os dados na tabela
-            /* for (linha = 0;
-                 linha < matrizTrabalhos.length;
-                 linha++) {
-            for (linha = 0;
-                    linha < matrizTrabalhos.length;
-                    linha++) {
-
-
-                modeloDaTabela.addRow(new Object[]{
-                    matrizTrabalhos[linha][0], // Código
-
-                    // Categoria
-                    obterCategoria(
-                    matrizTrabalhos[linha][1]
-                    ),
-                    // Eixo temático
-                    obterEixoTematico(
-                    matrizTrabalhos[linha][2]
-                    ),
-                    // Local de exposição
-                    obterLocalExposicao(
-                    matrizTrabalhos[linha][3]
-                    ),
-                    matrizTrabalhos[linha][4], // Título
-                    matrizTrabalhos[linha][5], // Instituição
-                    matrizTrabalhos[linha][6] // Orientador(a)
-                });
-            }*/
             JOptionPane.showMessageDialog(
                     this,
                     listaTrabalhos.size()
@@ -567,7 +495,7 @@ public class Principal extends javax.swing.JFrame {
 
         if (linhaSelecionada >= 0) {
             int codigo = Integer.parseInt(jTableTrabalhos.getValueAt(linhaSelecionada, 0).toString());
-            
+
             System.out.println("codigo: " + codigo);
 
             for (Trabalho trabalho : listaTrabalhos) {
@@ -623,9 +551,9 @@ public class Principal extends javax.swing.JFrame {
         for (Trabalho trabalho : listaTrabalhosFiltrar) {
             modeloDaTabela.addRow(new Object[]{
                 trabalho.getCodigo(),
-                obterCategoria(trabalho.getCategoria()),
-                obterEixoTematico(trabalho.getEixoTematico()),
-                obterLocalExposicao(trabalho.getLocalExposicao()),
+                Conversor.obterCategoria(trabalho.getCategoria()),
+                Conversor.obterEixoTematico(trabalho.getEixoTematico()),
+                Conversor.obterLocalExposicao(trabalho.getLocalExposicao()),
                 trabalho.getTitulo(),
                 trabalho.getInstituicao(),
                 trabalho.getOrientador()
@@ -643,7 +571,7 @@ public class Principal extends javax.swing.JFrame {
             salvar.set(true);
             controller.Avisos.presencasSalvas();
         } else {
-            Avisos.tabelaVazia();
+            Avisos.tabelaVaziaParaSalvar();
         }
 
 
@@ -653,64 +581,20 @@ public class Principal extends javax.swing.JFrame {
         // TODO add your handling code here:
         Sobre sobre = new Sobre();
         sobre.setVisible(true);
-        
+
     }//GEN-LAST:event_jMenuSobreMouseClicked
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void jButtonVisualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonVisualizarActionPerformed
         // TODO add your handling code here:
-        for (Trabalho t : listaTrabalhos) {
-            System.out.println(t.getCodigo());
+        if (jTableTrabalhos.getRowCount() > 0) {
+            VisaoGeralPresencas visaoGeral = new VisaoGeralPresencas(listaTrabalhos);
+            visaoGeral.setVisible(true);
+        } else{
+            Avisos.tabelaVaziaParaVisualizar();
         }
-        
-        VisaoGeralPresencas visaoGeral = new VisaoGeralPresencas(listaTrabalhos);
-        visaoGeral.setVisible(true);
-    }//GEN-LAST:event_jButton1ActionPerformed
 
-    private String obterCategoria(int codigo) {
+    }//GEN-LAST:event_jButtonVisualizarActionPerformed
 
-        switch (codigo) {
-            case 1:
-                return "Fundamental 1";
-            case 2:
-                return "Fundamental 2";
-            default:
-                return "Código inválido";
-        }
-    }
-
-    private String obterEixoTematico(int codigo) {
-
-        switch (codigo) {
-            case 1:
-                return "Ciências da Natureza e suas tecnologias";
-            case 2:
-                return "Ciências Humanas e suas tecnologias";
-            case 3:
-                return "Linguagens, Códigos e suas tecnologias";
-            case 4:
-                return "Matemática e suas tecnologias";
-            default:
-                return "Código inválido";
-        }
-    }
-
-    private String obterLocalExposicao(int codigo) {
-
-        switch (codigo) {
-            case 1:
-                return "Bloco Oficinas 1";
-            case 2:
-                return "Bloco Oficinas 2";
-            case 3:
-                return "Tenda 1";
-            case 4:
-                return "Tenda 2";
-            case 5:
-                return "Bloco Convivência";
-            default:
-                return "Código inválido";
-        }
-    }
 
     /**
      * @param args the command line arguments
@@ -738,10 +622,10 @@ public class Principal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButtonFiltrar;
     private javax.swing.JButton jButtonMarcarPresenca;
     private javax.swing.JButton jButtonSalvarPresencas;
+    private javax.swing.JButton jButtonVisualizar;
     private javax.swing.JComboBox<String> jComboBoxCategoria;
     private javax.swing.JComboBox<String> jComboBoxEixo;
     private javax.swing.JComboBox<String> jComboBoxLocal;

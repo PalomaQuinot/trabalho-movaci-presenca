@@ -14,9 +14,11 @@ public class Sobre extends javax.swing.JFrame {
      * Creates new form Sobre
      */
     public Sobre() {
-        initComponents();  
+        initComponents();
+        setDefaultCloseOperation(Sobre.DISPOSE_ON_CLOSE);
+
     }
-    
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -252,7 +254,6 @@ public class Sobre extends javax.swing.JFrame {
         // TODO add your handling code here:
         this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
-
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

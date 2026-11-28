@@ -4,7 +4,13 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/view/Principal.java</file>
-            <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/view/VisaoGeraPresencas.java</file>
+            <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/view/VisaoGeralPresencas.java</file>
+            <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/view/Presencas.java</file>
+            <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/model/Trabalho.java</file>
+            <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/controller/Estatisticas.java</file>
+            <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/controller/Relatorio.java</file>
+            <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/controller/ListaEstudantes.java</file>
+            <file>file:/C:/Users/nicol/OneDrive/Documentos/TrabalhoMovaci/trabalho-movaci-presenca/src/controller/ManipulacaoDeArquivos.java</file>
         </group>
     </open-files>
 </project-private>

@@ -4,6 +4,8 @@
  */
 package model;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author paloma
@@ -65,6 +67,21 @@ public class Trabalho {
 
     public Estudante getEstudante3() {
         return this.estudante3;
+    }
+
+    public int getPresentes() {
+        int presentes = 0;
+        if (estudante1.getPresenca()) {
+            presentes++;
+        }
+        if (estudante2.getPresenca()) {
+            presentes++;
+        }
+        if (estudante3.getPresenca()) {
+            presentes++;
+        }
+        
+        return presentes;
     }
 
     public String getOrientador() {
