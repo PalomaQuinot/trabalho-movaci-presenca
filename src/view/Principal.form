@@ -275,13 +275,12 @@
             <Component class="javax.swing.JComboBox" name="jComboBoxEixo">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                  <StringArray count="6">
+                  <StringArray count="5">
                     <StringItem index="0" value="Todos"/>
                     <StringItem index="1" value="Ci&#xea;ncias da Natureza e suas tecnologias"/>
                     <StringItem index="2" value="Ci&#xea;ncias Humanas e suas tecnologias"/>
                     <StringItem index="3" value="Linguagens, C&#xf3;digos e suas tecnologias"/>
                     <StringItem index="4" value="Matem&#xe1;tica e suas tecnologias"/>
-                    <StringItem index="5" value=" "/>
                   </StringArray>
                 </Property>
                 <Property name="minimumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">

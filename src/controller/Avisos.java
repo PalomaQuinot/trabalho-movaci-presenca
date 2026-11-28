@@ -23,4 +23,11 @@ public class Avisos {
     public static void tabelaVaziaParaVisualizar() {
         JOptionPane.showMessageDialog(null, "Importe um arquivo para visualizar presenças", "Importar Arquivo", 1);
     }
+    
+    public static void tabelaVaziaParaFiltrar() {
+        JOptionPane.showMessageDialog(null, "Importe um arquivo para filtrar trabalhos", "Importar Arquivo", 1);
+    }
+    public static void tabelaVaziaParaMarcar() {
+        JOptionPane.showMessageDialog(null, "Importe um arquivo para marcar presenças", "Importar Arquivo", 1);
+    }
 }

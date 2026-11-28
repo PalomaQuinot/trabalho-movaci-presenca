@@ -152,7 +152,7 @@ public class Principal extends javax.swing.JFrame {
         jLabel10.setForeground(new java.awt.Color(255, 255, 255));
         jLabel10.setText("Eixo temático");
 
-        jComboBoxEixo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "Ciências da Natureza e suas tecnologias", "Ciências Humanas e suas tecnologias", "Linguagens, Códigos e suas tecnologias", "Matemática e suas tecnologias", " " }));
+        jComboBoxEixo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "Ciências da Natureza e suas tecnologias", "Ciências Humanas e suas tecnologias", "Linguagens, Códigos e suas tecnologias", "Matemática e suas tecnologias" }));
         jComboBoxEixo.setMinimumSize(new java.awt.Dimension(78, 26));
         jComboBoxEixo.setPreferredSize(new java.awt.Dimension(78, 26));
 
@@ -490,7 +490,7 @@ public class Principal extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenuImportarDadosMouseClicked
 
     private void jButtonMarcarPresencaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMarcarPresencaActionPerformed
-
+        if (!listaTrabalhos.isEmpty()) {
         int linhaSelecionada = jTableTrabalhos.getSelectedRow();
 
         if (linhaSelecionada >= 0) {
@@ -509,10 +509,14 @@ public class Principal extends javax.swing.JFrame {
             Avisos.selecionarLinha();
         }
 
-
+        }else{
+            Avisos.tabelaVaziaParaMarcar();
+        }
     }//GEN-LAST:event_jButtonMarcarPresencaActionPerformed
 
     private void jButtonFiltrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFiltrarActionPerformed
+        if (!listaTrabalhos.isEmpty()) {
+        
         String titulo, instituicao;
         int categoria, eixo, local;
 
@@ -560,11 +564,14 @@ public class Principal extends javax.swing.JFrame {
             });
 
         }
+        }else {
+            Avisos.tabelaVaziaParaFiltrar();
+        }
 
     }//GEN-LAST:event_jButtonFiltrarActionPerformed
 
     private void jButtonSalvarPresencasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarPresencasActionPerformed
-        if (jTableTrabalhos.getRowCount() > 0) {
+        if (!listaTrabalhos.isEmpty()) {
             String matriz[][] = controller.ManipulacaoDeArquivos.transformarMatriz(listaTrabalhos);
             controller.Relatorio.gerarArquivo(matriz, this.caminho);
 
@@ -586,7 +593,7 @@ public class Principal extends javax.swing.JFrame {
 
     private void jButtonVisualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonVisualizarActionPerformed
         // TODO add your handling code here:
-        if (jTableTrabalhos.getRowCount() > 0) {
+        if (!listaTrabalhos.isEmpty()) {
             VisaoGeralPresencas visaoGeral = new VisaoGeralPresencas(listaTrabalhos);
             visaoGeral.setVisible(true);
         } else{

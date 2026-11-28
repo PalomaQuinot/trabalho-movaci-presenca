@@ -33,9 +33,11 @@ public class Estatisticas {
 
     public double percentualPresentes(ArrayList<Trabalho> listaTrabalhos) {
         int totalPresentes = totalPresentes(listaTrabalhos);
+        System.out.println("presentes: "+totalPresentes);
         int totalAlunos = totalAlunos(listaTrabalhos);
+        System.out.println("alunos: "+totalAlunos);
 
-        return (double) totalPresentes *100 / totalAlunos ;
+        return (double) (totalPresentes *100) / totalAlunos ;
     }
 
 }
