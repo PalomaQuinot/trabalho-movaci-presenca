@@ -1,13 +1,11 @@
 /*
 Nomes: Paloma Quinot e Nicolas Pietro Peixoto
 Turma: INF3AM
-Data: 01/12/2026
+Data: 30/11/2026
 
  */
 package view;
 
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import controller.ManipulacaoDeArquivos;
@@ -19,8 +17,6 @@ import javax.swing.table.DefaultTableModel;
 import controller.Avisos;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
-import model.Estudante;
-import model.Orientador;
 import controller.Conversor;
 import model.Trabalho;
 

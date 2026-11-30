@@ -256,7 +256,7 @@ public class VisaoGeralPresencas extends javax.swing.JFrame {
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel7.setText("Total de ausencias");
+        jLabel7.setText("Total de ausências");
 
         jLabelAusentes.setForeground(new java.awt.Color(255, 255, 255));
         jLabelAusentes.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -299,7 +299,6 @@ public class VisaoGeralPresencas extends javax.swing.JFrame {
         jProgressBarPresencas.setBorderPainted(false);
         jProgressBarPresencas.setMinimumSize(new java.awt.Dimension(10, 21));
         jProgressBarPresencas.setPreferredSize(new java.awt.Dimension(146, 24));
-        jProgressBarPresencas.setStringPainted(true);
 
         jLabelMeta6.setFont(new java.awt.Font("Segoe UI", 0, 40)); // NOI18N
         jLabelMeta6.setForeground(new java.awt.Color(255, 255, 255));
@@ -420,9 +419,7 @@ public class VisaoGeralPresencas extends javax.swing.JFrame {
                                     .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                         .addComponent(jLabelMeta4)
                                         .addComponent(jLabelAusentes))
-                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                        .addComponent(jLabelMeta5)
-                                        .addComponent(jProgressBarPresencas, javax.swing.GroupLayout.PREFERRED_SIZE, 15, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jLabelMeta5)
                                     .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                         .addComponent(jLabelMeta2)
                                         .addComponent(jLabelTotal))
@@ -443,6 +440,8 @@ public class VisaoGeralPresencas extends javax.swing.JFrame {
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                     .addComponent(jLabel10)
                                     .addComponent(jLabelPorcentagem))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jProgressBarPresencas, javax.swing.GroupLayout.PREFERRED_SIZE, 15, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))

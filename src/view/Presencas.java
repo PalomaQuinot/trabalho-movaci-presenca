@@ -8,15 +8,12 @@ import javax.swing.table.DefaultTableModel;
 import model.*;
 import controller.*;
 import java.util.concurrent.atomic.AtomicBoolean;
-import view.Principal;
 
 /**
  *
  * @author paloma
  */
 public class Presencas extends javax.swing.JFrame {
-
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Presencas.class.getName());
 
     private DefaultTableModel modeloDaTabela;
 
